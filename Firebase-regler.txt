@@ -1,0 +1,19 @@
+VIKTIG – OPPDATER FIREBASE DATABASE RULES
+
+Gå til Firebase Console → Realtime Database → Rules.
+Erstatt reglene med disse (admin-UID-en er den samme som før):
+
+{
+  "rules": {
+    "rushBirthday": {
+      ".read": true,
+      ".write": "auth != null && auth.uid == 'Ozrth2r6ANamKlSZsECwQFgBJkx1'"
+    }
+  }
+}
+
+Trykk Publish.
+
+Dette gjør kun bursdagsnavnene lesbare for TV-visningen uten anonym innlogging.
+Skrivetilgang er fortsatt begrenset til administratorens UID.
+Ikke endre andre Firebase-innstillinger.
