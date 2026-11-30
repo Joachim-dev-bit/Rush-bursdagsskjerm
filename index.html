@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rush – Gratulerer med dagen!</title>
 <style>
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#76000b;font-family:Arial,Helvetica,sans-serif}
-#stage{position:relative;width:100%;height:100%;overflow:hidden;background:#76000b}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#650009;font-family:Arial,Helvetica,sans-serif}
+#stage{position:relative;width:100%;height:100%;overflow:hidden;background:#650009}
 #backdrop{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill}
-#names{position:absolute;left:5%;right:5%;top:35%;bottom:8%;display:flex;flex-wrap:wrap;align-content:center;align-items:stretch;justify-content:center;overflow:hidden}
-.name-slot{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;margin:1%;padding:1%;width:46%;height:42%;overflow:hidden;background:rgba(145,0,18,.91);border:4px solid #ffd77a;border-radius:22px;color:#fff7d8;font-weight:bold;text-transform:uppercase;text-shadow:2px 3px 4px #400000;font-size:42px;line-height:1.05}
-.name-slot small{display:block;margin-top:8px;font-size:.48em;color:#ffe8a2}
+#names{position:absolute;left:5%;right:5%;top:34%;bottom:8%;display:flex;flex-wrap:wrap;align-content:center;align-items:stretch;justify-content:center;overflow:hidden}
+.name-slot{position:relative;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;margin:1%;padding:1.2% 2%;width:46%;height:42%;overflow:hidden;background:linear-gradient(145deg,rgba(174,0,25,.94),rgba(79,0,13,.96));border:3px solid #f8d77e;border-radius:20px;color:#fff9e8;font-weight:900;text-transform:uppercase;text-shadow:0 2px 2px #430009,0 4px 9px rgba(0,0,0,.65);font-size:42px;line-height:1.08;box-shadow:0 7px 18px rgba(0,0,0,.48),0 0 12px rgba(255,211,112,.48),inset 0 1px 0 rgba(255,255,255,.22)}
+.name-slot:before{content:"";position:absolute;left:9px;right:9px;top:8px;bottom:8px;border:1px solid rgba(255,225,160,.42);border-radius:12px;pointer-events:none}
+.name-slot div,.name-slot small{position:relative;z-index:1}
+.name-slot small{display:block;margin-top:9px;font-size:.43em;letter-spacing:.12em;color:#ffe6a1;text-shadow:0 2px 3px #430009}
 #names.one .name-slot{width:72%;height:70%;font-size:64px}
 #names.three .name-slot,#names.four .name-slot{width:46%;height:42%;font-size:38px}
 #names.five .name-slot,#names.six .name-slot{width:30%;height:42%;font-size:30px}
 #names.many .name-slot{width:22%;height:30%;font-size:24px}
-#status{position:absolute;left:8px;bottom:8px;z-index:5;background:rgba(0,0,0,.75);color:white;padding:7px 10px;font-size:15px;border-radius:5px}
+#status{position:absolute;left:12px;bottom:10px;z-index:5;background:rgba(30,0,5,.72);color:rgba(255,245,225,.88);padding:7px 11px;font-size:13px;border:1px solid rgba(255,215,130,.45);border-radius:15px}
 </style>
 </head>
 <body>
