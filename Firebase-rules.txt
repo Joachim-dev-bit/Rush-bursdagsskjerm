@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "rushBirthday": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}
