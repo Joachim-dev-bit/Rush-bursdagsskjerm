@@ -22,20 +22,56 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#76000b;fon
 <div id="stage">
 <img id="backdrop" src="./christmas-bg.png" alt="">
 <div id="names"></div>
-<div id="status">Starter Firebase ...</div>
+<div id="status">Starter ...</div>
 </div>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
 <script>
 (function(){
- var config={apiKey:"AIzaSyDslBVpZ2HZTXYKjbpvVvlumzUM4vHo0ss",authDomain:"rush-bursdag.firebaseapp.com",databaseURL:"https://rush-bursdag-default-rtdb.europe-west1.firebasedatabase.app",projectId:"rush-bursdag",storageBucket:"rush-bursdag.firebasestorage.app",messagingSenderId:"575620938144",appId:"1:575620938144:web:97416e7c0e7c758b618cc5"};
- var status=document.getElementById('status');var layer=document.getElementById('names');
- function message(t){status.innerHTML=t;}
- function normalize(v){var a=[],k,x;if(Object.prototype.toString.call(v)==='[object Array]'){a=v;}else if(v&&typeof v==='object'){for(k in v){if(v.hasOwnProperty(k)){a.push(v[k]);}}}var out=[];for(var i=0;i<a.length;i++){x=a[i];if(typeof x==='string'){x={name:x,age:''};}if(x&&typeof x==='object'&&String(x.name||x.navn||'').replace(/^\s+|\s+$/g,'')){out.push({name:String(x.name||x.navn||''),age:String(x.age||x.alder||'')});}}return out;}
- function render(v){var people=normalize(v);layer.innerHTML='';layer.className='';if(people.length===1){layer.className='one';}else if(people.length===3||people.length===4){layer.className=people.length===3?'three':'four';}else if(people.length===5||people.length===6){layer.className=people.length===5?'five':'six';}else if(people.length>6){layer.className='many';}
- for(var i=0;i<people.length;i++){var card=document.createElement('div');card.className='name-slot';var n=document.createElement('div');n.appendChild(document.createTextNode(people[i].name));card.appendChild(n);if(people[i].age){var age=document.createElement('small');age.appendChild(document.createTextNode(people[i].age+' ÅR'));card.appendChild(age);}layer.appendChild(card);}
- message(people.length?'Tilkoblet – '+people.length+' bursdagsbarn mottatt':'Tilkoblet – ingen navn registrert');}
- try{if(!window.firebase){message('FEIL: Firebase-biblioteket ble ikke lastet.');return;}firebase.initializeApp(config);message('Koblet til Firebase – henter navn ...');firebase.database().ref('rushBirthday/names').on('value',function(s){render(s.val());},function(e){message('DATABASEFEIL: '+e.message);});}catch(e){message('OPPSTARTSFEIL: '+e.message);}
+ var url='https://rush-bursdag-default-rtdb.europe-west1.firebasedatabase.app/rushBirthday/names.json';
+ var status=document.getElementById('status'),layer=document.getElementById('names'),last='';
+ function message(t){status.textContent=t;}
+ function normalize(v){
+  var a=[],k,x,out=[];
+  if(Object.prototype.toString.call(v)==='[object Array]'){a=v;}
+  else if(v&&typeof v==='object'){for(k in v){if(Object.prototype.hasOwnProperty.call(v,k)){a.push(v[k]);}}}
+  for(var i=0;i<a.length;i++){x=a[i];if(typeof x==='string'){x={name:x,age:''};}
+   if(x&&typeof x==='object'&&String(x.name||x.navn||'').replace(/^\s+|\s+$/g,'')){out.push({name:String(x.name||x.navn||''),age:String(x.age||x.alder||'')});}}
+  return out;
+ }
+ function render(v){
+  var people=normalize(v),signature=JSON.stringify(people);
+  if(signature===last){return;}last=signature;
+  layer.innerHTML='';layer.className='';
+  if(people.length===1){layer.className='one';}
+  else if(people.length===3||people.length===4){layer.className=people.length===3?'three':'four';}
+  else if(people.length===5||people.length===6){layer.className=people.length===5?'five':'six';}
+  else if(people.length>6){layer.className='many';}
+  for(var i=0;i<people.length;i++){
+   var card=document.createElement('div');card.className='name-slot';
+   var n=document.createElement('div');n.appendChild(document.createTextNode(people[i].name));card.appendChild(n);
+   if(people[i].age){var age=document.createElement('small');age.appendChild(document.createTextNode(people[i].age+' ÅR'));card.appendChild(age);}
+   layer.appendChild(card);
+  }
+  message(people.length?'Tilkoblet – '+people.length+' bursdagsbarn mottatt':'Tilkoblet – ingen navn registrert');
+ }
+ function load(){
+  var xhr=new XMLHttpRequest();
+  xhr.open('GET',url+'?t='+(new Date().getTime()),true);
+  xhr.timeout=10000;
+  xhr.onreadystatechange=function(){
+   if(xhr.readyState===4){
+    if(xhr.status>=200&&xhr.status<300){
+     try{render(JSON.parse(xhr.responseText));}
+     catch(e){message('FEIL I DATA: '+e.message);}
+    }else{message('DATABASEFEIL: HTTP '+xhr.status);}
+   }
+  };
+  xhr.onerror=function(){message('NETTVERKSFEIL – får ikke kontakt med Firebase');};
+  xhr.ontimeout=function(){message('TIDSAVBRUDD – Firebase svarte ikke');};
+  try{xhr.send();}catch(e){message('OPPSTARTSFEIL: '+e.message);}
+ }
+ message('Henter navn fra Firebase ...');
+ load();
+ window.setInterval(load,3000);
 })();
 </script>
 </body>
